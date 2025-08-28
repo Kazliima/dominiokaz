@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autocar</title>
+    <link rel="stylesheet" href="../ProjectSelector/src/framework/bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #branco{
+            color: white;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #333;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; 
+        }
+
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .navbar a.active {
+            background-color: blueviolet;
+            color: white;
+        }
+
+        #inicio {
+            background-image: url(https://getwallpapers.com/wallpaper/full/c/4/6/782680-vertical-sports-car-wallpaper-1920x1200-photos.jpg);
+            background-size: cover;          
+            background-position: center;     
+            background-repeat: no-repeat;   
+            height: 100vh; 
+            width: 100vw;            
+                             
+        }
+
+        #central {
+            align-items: center;     
+            justify-content: center; 
+            color: white;
+        }
+
+        
+        #contato {
+            background-color: #0a0a0a;
+            padding: 80px 0;
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-header h1 {
+            font-size: 2.5rem;
+            color: #8a2be2;
+            margin-bottom: 20px;
+        }
+
+        .contact-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #d4d4d4;
+        }
+
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(138, 43, 226, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #8a2be2;
+        }
+
+        .contact-info h3 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail i {
+            font-size: 24px;
+            color: #8a2be2;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .contact-detail p {
+            margin: 0;
+            color: #d4d4d4;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(138, 43, 226, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #8a2be2;
+        }
+
+        .contact-form h3 {
+            color: #8a2be2;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d4d4d4;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8a2be2;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #8a2be2, #6a11cb);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #9b45f0, #7c2be3);
+            transform: translateY(-2px);
+        }
+
+        .map-container {
+            margin-top: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #8a2be2;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .contact-info, .contact-form {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="#inicio" style="border-radius: 30%;">Home</a>
+            <a href="#cars" style="border-radius: 10%;">Nosso Carros</a>
+            <a href="./login.html" style="border-radius: 10%;">Login</a>
+            <a href="#sobre" style="border-radius: 10%;">Sobre</a>
+            <a href="#contato" style="border-radius: 10%;">Contato</a>
+        </div>
+    </header>
+
+    <main>
+        <div id="inicio">
+            <div id="comeco" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                <h1 id="branco">.</h1>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <h1 style="color: #8a2be2;">AUTOCARS</h1>
+                <p>.</p>
+                <p id="branco">Luxo e Performance</p>
+            </div>
+        </div>
+
+        <div id="cars" style="height: 100vh; background-color: black;">
+            <section style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+                <p>.</p>
+
+                <div class="container-fluid mt-5 d-flex justify-content-center align-items-center" style="width: 100vw;">
+                    <div class="row g-5">
+                        <div class="col d-flex justify-content-center align-items-center">
+                            <div class="card" style="width: 30vw;">
+                                <img src="https://i0.statig.com.br/bancodeimagens/1g/5y/hc/1g5yhcgga2pygwb9ng433sj1y.jpg" class="card-img-top" alt="...">
+                                <div class="card-body" style="background-color: black;">
+                                    <h5 class="card-title" style="color: #8a2be2;">Ferrari Spider</h5>
+                                    <p class="card-text" id="branco">
+                                        Conversível italiano de alto desempenho com motor V8 biturbo, design aerodinâmico agressivo e tradição em excelência automotiva.
+                                    </p>
+                                    <a href="./src/sites/projeto1/projeto1.html" class="btn btn-outline-dark" id="branco">Clique Aqui!</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col d-flex justify-content-center align-items-center">
+                            <div class="card" style="width: 30vw;">
+                                <img src="https://cdn.motor1.com/images/mgl/BXXw8A/s3/2024-bugatti-mistral.jpg" class="card-img-top" alt="...">
+                                <div class="card-body" style="background-color: black;">
+                                    <h5 class="card-title" style="color: #8a2be2;">Lamborghini Urus</h5>
+                                    <p class="card-text" id="branco">
+                                        SUV superesportivo que combina a potência de um Lamborghini com a praticidade de um utilitário, oferecendo desempenho extremo e luxo.
+                                    </p>
+                                    <a href="#" class="btn btn-outline-dark" id="branco">Clique Aqui!</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col d-flex justify-content-center align-items-center">
+                            <div class="card" style="width: 30vw;">
+                                <img src="https://s2.glbimg.com/ZCnScZD-NydctXnt1C9wypPZECobIfAcd6tjixpoyHNIoz-HdGixxa_8qOZvMp3w/s.glbimg.com/jo/g1/f/original/2011/08/23/ferrari-458-spider2.jpg" class="card-img-top" alt="...">
+                                <div class="card-body" style="background-color: black;">
+                                    <h5 class="card-title" style="color: #8a2be2;">Bugatti Chiron</h5>
+                                    <p class="card-text" id="branco">
+                                        Hypercar mais exclusivo do mundo, com motor W16 quadriturbo e velocidade máxima eletrônica limitada a 420 km/h, o ápice da engenharia automotiva.
+                                    </p>
+                                    <a href="#" class="btn btn-outline-dark" id="branco">Clique Aqui!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="sobre" style="height: 100vh; background-color: black;">
+            <div class="row" id="branco">
+                <div style="background-image:url(./ChatGPT\ Image\ 28\ de\ ago.\ de\ 2025\,\ 14_40_01.png) ; width: 50vw; height: 100vh;"></div>
+                <div class="col-12 col-md-6">
+                    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                    <h1 style="color: #8a2be2;">AUTOCARS E SUA HISTORIA</h1>
+                    <p>Autocars, fundada pelos visionários Grilo e Daniel, estabelece-se como o destino definitivo para os apreciadores de automóveis de luxo, oferecendo uma curadoria impecável que reúne as marcas mais prestigiadas e os modelos mais cobiçados do mundo. Nossa missão vai além da venda; proporcionamos uma experiência personalizada e sofisticada, onde cada cliente descobre o veículo que personifica seu sucesso, seja um clássico atemporal, um superesportivo de performance avassaladora ou um SUV de elegância inigualável, tudo em um ambiente que refina a arte de adquirir um carro excepcional.</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="contato">
+            <div class="contact-container">
+                <div class="contact-header">
+                    <h1>Entre em Contato</h1>
+                    <p>Estamos à disposição para responder suas dúvidas e agendar um test drive no carro dos seus sonhos.</p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Informações de Contato</h3>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <p>(11) 3000-4000</p>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <p>contato@autocars.com.br</p>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <p>Segunda a Sexta: 9h às 19h<br>Sábado: 10h às 16h</p>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fab fa-whatsapp"></i>
+                            <p>(11) 9 9999-8888</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Envie uma Mensagem</h3>
+                        
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Nome Completo</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefone</label>
+                                <input type="tel" id="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Mensagem</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.630154866359!2d-46.65374182468699!3d-23.541378478822024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce57fd1d715d45%3A0x864e5421d6195cb1!2sAllianz%20Parque!5e0!3m2!1spt-BR!2sbr!4v1693256788348!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        
+    </footer>
+
+    <script src="../ProjectSelector/src/framework/bootstrap-5.3.7-dist/js/bootstrap.min.js"></script>
+</body>
+</html>
